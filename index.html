@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análise Financeira Exclusiva | Planejamento de Alta Renda</title>
+    <style>
+        /* Configurações Gerais e Cores Alinhadas à W1 */
+        :root {
+            --primary-bg: #012e46; /* Azul Oficial */
+            --secondary-bg: #024366; 
+            --accent-color: #d4af37; /* Dourado Premium */
+            --accent-hover: #b89229;
+            --text-light: #ffffff;
+            --text-muted: #cbd5e1;
+            --text-dark: #334155;
+            --white: #ffffff;
+            --light-gray: #f1f5f9;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        strong {
+            color: var(--primary-bg);
+            font-weight: 700;
+        }
+
+        .hero strong {
+            color: var(--accent-color);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 1. DOBRA PRINCIPAL */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-bg) 0%, var(--secondary-bg) 100%);
+            color: var(--text-light);
+            padding: 120px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            max-width: 950px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--primary-bg);
+            text-decoration: none;
+            padding: 18px 40px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .cta-button:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+        }
+
+        /* 2. SEÇÃO DE DORES */
+        .problem-section {
+            padding: 90px 0;
+            background-color: var(--light-gray);
+            text-align: center;
+        }
+
+        .problem-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 16px;
+            color: var(--primary-bg);
+        }
+
+        .problem-subtitle {
+            font-size: 1.1rem;
+            color: #64748b;
+            max-width: 800px;
+            margin: 0 auto 50px auto;
+        }
+
+        .grid-problems {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card-problem {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            text-align: left;
+            border-top: 5px solid var(--primary-bg);
+        }
+
+        .card-problem h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--primary-bg);
+        }
+
+        /* 3. SEÇÃO DE NÚMEROS */
+        .stats-section {
+            padding: 60px 0;
+            background-color: var(--primary-bg);
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        .grid-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+
+        .stat-item p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        /* 4. AS 5 SOLUÇÕES (CENTRALIZADAS E JUSTIFICADAS) */
+        .solutions-section {
+            padding: 90px 0;
+            text-align: center;
+        }
+
+        .solutions-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 16px;
+            color: var(--primary-bg);
+        }
+
+        .solutions-subtitle {
+            font-size: 1.1rem;
+            color: #64748b;
+            margin-bottom: 50px;
+        }
+
+        .grid-solutions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 50px;
+            justify-content: center;
+        }
+
+        .card-solution {
+            background: var(--white);
+            padding: 35px 25px;
+            border-radius: 8px;
+            text-align: left;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 360px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-solution:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(1, 46, 70, 0.08);
+            border-color: var(--primary-bg);
+        }
+
+        .solution-tag {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            background-color: #fef9c3;
+            padding: 4px 12px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 15px;
+            align-self: flex-start;
+        }
+
+        .card-solution h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            color: var(--primary-bg);
+        }
+
+        .card-solution p {
+            text-align: justify;
+            font-size: 0.95rem;
+        }
+
+        /* 5. SEÇÃO TECNOLOGIA (PLAYER EM EMBED PRIVADO ANTI-BLOQUEIO) */
+        .tech-section {
+            padding: 90px 0;
+            background-color: var(--light-gray);
+        }
+
+        .tech-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .tech-text h2 {
+            font-size: 2.2rem;
+            color: var(--primary-bg);
+            margin-bottom: 20px;
+        }
+
+        .tech-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* 6. SEÇÃO DE DEPOIMENTOS EM CARROSSEL DINÂMICO AUTOMÁTICO */
+        .testimonials-section {
+            padding: 90px 0;
+            text-align: center;
+            background-color: var(--white);
+        }
+
+        .testimonials-section h2 {
+            font-size: 2.2rem;
+            color: var(--primary-bg);
+            margin-bottom: 40px;
+        }
+
+        /* Estrutura do Carrossel */
+        .carousel-container {
+            max-width: 850px;
+            margin: 0 auto;
+            overflow: hidden;
+            position: relative;
+            padding: 20px 10px;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 100%;
+        }
+
+        .card-testimonial {
+            min-width: 100%;
+            box-sizing: border-box;
+            background: var(--light-gray);
+            padding: 45px;
+            border-radius: 12px;
+            text-align: left;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            border-left: 5px solid var(--accent-color);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 25px;
+            color: #475569;
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+
+        .testimonial-footer {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: var(--primary-bg);
+            font-size: 1.1rem;
+        }
+
+        .testimonial-profession {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        /* Indicadores (Pontinhos) do Carrossel */
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background-color: #cbd5e1;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .dot.active {
+            background-color: var(--primary-bg);
+            width: 24px;
+            border-radius: 10px;
+        }
+
+        /* 7. SEÇÃO FINAL */
+        .footer-cta {
+            background: linear-gradient(135deg, var(--primary-bg) 0%, var(--secondary-bg) 100%);
+            color: var(--text-light);
+            padding: 90px 0;
+            text-align: center;
+        }
+
+        .footer-cta h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-cta p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+        }
+
+        @media (max-width: 968px) {
+            .tech-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .problem-section h2, .solutions-section h2, .tech-text h2, .testimonials-section h2, .footer-cta h2 {
+                font-size: 1.8rem;
+            }
+            .card-testimonial {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Transforme sua alta renda em um <strong>patrimônio blindado</strong> e conquiste sua <strong>liberdade financeira</strong>.</h1>
+            <p>Planejamento de aposentadoria, eficiência fiscal e investimentos estratégicos. Uma análise financeira 100% personalizada e gratuita, desenhada para profissionais e especialistas de alta renda.</p>
+            <a href="https://web.whatsapp.com/send?phone=5562985847582&text=Ol%C3%A1!%20Gostaria%20de%20agendar%20minha%20an%C3%A1lise%20financeira." class="cta-button">Solicitar Minha Análise Gratuita</a>
+        </div>
+    </section>
+
+    <section class="problem-section">
+        <div class="container">
+            <h2>Você construiu uma carreira de sucesso, mas o seu patrimônio cresce na mesma velocidade da sua dedicação?</h2>
+            <p class="problem-subtitle">Seja na medicina ou no mercado de tecnologia, profissionais de alta renda enfrentam desafios silenciosos que travam a construção de riqueza real.</p>
+            
+            <div class="grid-problems">
+                <div class="card-problem">
+                    <h3>A Armadilha do Tempo</h3>
+                    <p>Sua alta renda hoje depende 100% das suas <strong>horas trabalhadas</strong> (sejam plantões exaustivos ou sprints complexos de projetos). Se você decidir reduzir o ritmo hoje, sua <strong>renda para de crescer</strong>?</p>
+                </div>
+                <div class="card-problem">
+                    <h3>O Peso dos Impostos</h3>
+                    <p>Uma fatia expressiva de tudo o que você fatura acaba se perdendo simplesmente por falta de uma <strong>estruturação fiscal inteligente</strong> e legal para a sua realidade (seja Autônomo, CLT ou PJ).</p>
+                </div>
+                <div class="card-problem">
+                    <h3>A Inércia dos "Bancões"</h3>
+                    <p>Pela total <strong>falta de tempo</strong> para gerenciar seus investimentos no dia a dia, seu patrimônio acaba parado na conta corrente ou alocado em produtos genéricos que <strong>rendem menos do que deveriam</strong>.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="container">
+            <div class="grid-stats">
+                <div class="stat-item">
+                    <h3>+95</h3>
+                    <p>Famílias Protegidas</p>
+                </div>
+                <div class="stat-item">
+                    <h3>98%</h3>
+                    <p>De Retenção e Satisfação</p>
+                </div>
+                <div class="stat-item">
+                    <h3>Soluções</h3>
+                    <p>Totalmente Customizadas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="solutions-section">
+        <div class="container">
+            <h2>5 Soluções Personalizadas para Desbloquear seu Potencial Financeiro</h2>
+            <p class="solutions-subtitle">Ferramentas e estratégias exclusivas que cobrem todas as vertentes da sua vida patrimonial.</p>
+            
+            <div class="grid-solutions">
+                <div class="card-solution">
+                    <span class="solution-tag">Exclusivo</span>
+                    <h3>Planejamento Financeiro 360</h3>
+                    <p>Uma <strong>visão completa e integrada</strong> da sua vida financeira atual e futura. Alinhamos seus objetivos de vida a um plano de ação estruturado, garantindo que cada decisão potencialize o seu futuro de forma consistente e segura.</p>
+                </div>
+                <div class="card-solution">
+                    <span class="solution-tag">Gestão</span>
+                    <h3>Wealth Management</h3>
+                    <p>Gerenciamento ativo e otimizado do seu patrimônio. Estruturamos uma <strong>alocação de ativos eficiente</strong> de acordo com o seu perfil de investidor, focando sempre na maximização de retornos e controle rígido de riscos.</p>
+                </div>
+                <div class="card-solution">
+                    <span class="solution-tag">Futuro</span>
+                    <h3>Aposentadoria</h3>
+                    <p>Construção de uma <strong>renda passiva sólida e previsível</strong>. Desenhamos a estratégia exata para que você conquiste sua independência financeira e possa escolher quando parar, trabalhando por pura escolha.</p>
+                </div>
+                <div class="card-solution">
+                    <span class="solution-tag">Multiplicação</span>
+                    <h3>Expansão de Patrimônio</h3>
+                    <p>Acesso a estratégias sofisticadas e diversificação inteligente de capital para garantir o <strong>crescimento acelerado</strong> dos seus ativos a longo prazo, blindando o seu poder de compra contra as variações da inflação.</p>
+                </div>
+                <div class="card-solution">
+                    <span class="solution-tag">Segurança</span>
+                    <h3>Planejamento Sucessório</h3>
+                    <p>Proteção jurídica e financeira para o seu legado. Estratégias estruturadas para garantir a <strong>transferência suave de bens</strong> para as próximas gerações com o menor impacto tributário e burocrático possível.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tech-section">
+        <div class="container">
+            <div class="tech-container">
+                <div class="tech-text">
+                    <h2>Alta Tecnologia Aliada ao Planejamento Humano</h2>
+                    <p>A exclusividade da nossa consultoria ganha tração com o <strong>App S1nc</strong>. Uma tecnologia pioneira onde a inteligência encontra as suas finanças.</p>
+                    <p>Esqueça o malabarismo entre dezenas de aplicativos de bancos e planilhas manuais. Através do <strong>Open Finance</strong>, o S1nc centraliza seu fluxo de caixa, investimentos, imóveis e contas em tempo real dentro de uma <strong>única tela integrada</strong>.</p>
+                    <p>Controle suas metas e acompanhe a evolução do seu patrimônio enquanto conta com o suporte consultivo dos nossos especialistas para tomar as melhores decisões.</p>
+                </div>
+                <div class="tech-video">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube-nocookie.com/embed/GFbWryCtSBU" title="S1NC: Onde a inteligência encontra suas finanças" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials-section">
+        <div class="container">
+            <h2>O que dizem os profissionais que já transformaram suas finanças</h2>
+            
+            <div class="carousel-container">
+                <div class="carousel-track">
+                    
+                    <div class="card-testimonial">
+                        <p class="testimonial-text">"Minha rotina em hospitais é insana e eu não tinha tempo de cuidar do dinheiro. O diagnóstico abriu meus olhos para o quanto eu perdia em impostos e fundos ruins. Hoje meu patrimônio está blindado e tenho clareza de futuro."</p>
+                        <div class="testimonial-footer">
+                            <span class="testimonial-author">Dr. Henrique S.</span>
+                            <span class="testimonial-profession">Médico Cardiologista</span>
+                        </div>
+                    </div>
+
+                    <div class="card-testimonial">
+                        <p class="testimonial-text">"Como Dev trabalhando como PJ para o exterior, eu tinha ótimos ganhos mas nenhuma estratégia fiscal ou de aposentadoria. Com o Planejamento 360 e o App S1nc, organizo meus investimentos de forma inteligente e sem perder tempo."</p>
+                        <div class="testimonial-footer">
+                            <span class="testimonial-author">Lucas M.</span>
+                            <span class="testimonial-profession">Engenheiro de Software / Tech Lead</span>
+                        </div>
+                    </div>
+
+                    <div class="card-testimonial">
+                        <p class="testimonial-text">"Sempre achei que investia bem através do meu banco de relacionamento, até passar pela análise e ver o tamanho da ineficiência tributária que eu estava sofrendo. O Planejamento Sucessório deles salvou meu legado familiar."</p>
+                        <div class="testimonial-footer">
+                            <span class="testimonial-author">Dra. Mariana R.</span>
+                            <span class="testimonial-profession">Médica Pediatra e Proprietária de Clínica</span>
+                        </div>
+                    </div>
+
+                    <div class="card-testimonial">
+                        <p class="testimonial-text">"A inteligência financeira deles está em outro nível. Aliar consultoria consultiva especializada com o monitoramento unificado do patrimônio via App S1nc facilitou tudo para mim. Excelente suporte de Wealth Management."</p>
+                        <div class="testimonial-footer">
+                            <span class="testimonial-author">Thiago K.</span>
+                            <span class="testimonial-profession">Cientista de Dados / Especialista em IA</span>
+                        </div>
+                    </div>
+
+                    <div class="card-testimonial">
+                        <p class="testimonial-text">"Entre consultórios e cirurgias, eu não tinha cabeça para montar um plano de previdência eficiente. A equipe desenhou uma estratégia de acumulação e renda passiva incrível. Hoje trabalho muito mais tranquilo."</p>
+                        <div class="testimonial-footer">
+                            <span class="testimonial-author">Dr. Carlos E.</span>
+                            <span class="testimonial-profession">Médico Ortopedista</span>
+                        </div>
+                    </div>
+
+                    <div class="card-testimonial">
+                        <p class="testimonial-text">"A transição de contratos e a otimização tributária para minha empresa de consultoria em tecnologia foram perfeitas. O fluxo de caixa integrado que eles organizaram me deu a previsibilidade necessária para crescer."</p>
+                        <div class="testimonial-footer">
+                            <span class="testimonial-author">Aline F.</span>
+                            <span class="testimonial-profession">Product Manager & Consultora Tech</span>
+                        </div>
+                    </div>
+
+                    <div class="card-testimonial">
+                        <p class="testimonial-text">"O Planejamento 360 mudou minha relação com o patrimônio. Consigo visualizar toda a evolução dos meus ativos e sei exatamente quando alcançarei minha independência financeira sem depender apenas de plantões."</p>
+                        <div class="testimonial-footer">
+                            <span class="testimonial-author">Dra. Juliana V.</span>
+                            <span class="testimonial-profession">Médica Dermatologista</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="carousel-dots">
+                    <div class="dot active" onclick="currentSlide(0)"></div>
+                    <div class="dot" onclick="currentSlide(1)"></div>
+                    <div class="dot" onclick="currentSlide(2)"></div>
+                    <div class="dot" onclick="currentSlide(3)"></div>
+                    <div class="dot" onclick="currentSlide(4)"></div>
+                    <div class="dot" onclick="currentSlide(5)"></div>
+                    <div class="dot" onclick="currentSlide(6)"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="footer-cta">
+        <div class="container">
+            <h2>O mercado muda rápido, e o seu planejamento para o futuro precisa acompanhar esse ritmo.</h2>
+            <p>Garanta uma das vagas limitadas desta semana para o seu diagnóstico gratuito e confidencial com um consultor especializado.</p>
+            <a href="https://web.whatsapp.com/send?phone=5562985847582&text=Ol%C3%A1!%20Gostaria%20de%20agendar%20minha%20an%C3%A1lise%20financeira." class="cta-button">Quero Agendar Minha Análise Confidencial</a>
+        </div>
+    </section>
+
+    <script>
+        const track = document.querySelector('.carousel-track');
+        const dots = document.querySelectorAll('.dot');
+        let index = 0;
+        const totalSlides = 7;
+        let slideInterval;
+
+        function updateSlide() {
+            track.style.transform = `translateX(-${index * 100}%)`;
+            dots.forEach(dot => dot.classList.remove('active'));
+            dots[index].classList.add('active');
+        }
+
+        function nextSlide() {
+            index++;
+            if (index >= totalSlides) {
+                index = 0;
+            }
+            updateSlide();
+        }
+
+        function currentSlide(n) {
+            index = n;
+            updateSlide();
+            resetInterval();
+        }
+
+        function startInterval() {
+            slideInterval = setInterval(nextSlide, 8000); /* 8000 milissegundos = 8 segundos solicitado */
+        }
+
+        function resetInterval() {
+            clearInterval(slideInterval);
+            startInterval();
+        }
+
+        // Inicializa o carrossel automático ao carregar a página
+        startInterval();
+    </script>
+
+</body>
+</html>
